@@ -37,5 +37,5 @@ variable "create_task_function_name" {
 variable "desired_count" {
   description = "Number of ECS tasks to run (set to 0 to pause compute billing anytime)"
   type        = number
-  default     = 1
+  default     = 0
 }
