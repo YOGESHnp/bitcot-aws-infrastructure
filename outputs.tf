@@ -1,0 +1,51 @@
+output "github_app_role_arn" {
+  description = "IAM Role ARN for bitcot-graphql-app CI/CD"
+  value       = module.oidc.github_app_role_arn
+}
+
+output "github_infra_role_arn" {
+  description = "IAM Role ARN for bitcot-aws-infrastructure CI/CD"
+  value       = module.oidc.github_infra_role_arn
+}
+
+output "vpc_id" {
+  description = "ID of the VPC"
+  value       = module.networking.vpc_id
+}
+
+output "vpc_name" {
+  description = "Name of the VPC"
+  value       = module.networking.vpc_name
+}
+
+
+output "rds_endpoint" {
+  description = "RDS PostgreSQL endpoint"
+  value       = module.rds.db_endpoint
+}
+
+output "rds_db_name" {
+  description = "RDS database name"
+  value       = module.rds.db_name
+}
+
+output "ecr_repository_url" {
+  description = "ECR repository URL for GitHub Actions"
+  value       = module.ecr.ecr_repository_url
+}
+
+output "ecr_repo_name" {
+  description = "ECR repository name for GitHub Actions"
+  value       = module.ecr.ecr_repository_name
+}
+
+output "lambda_functions" {
+  description = "Deployed Lambda function names"
+  value = {
+    get_tasks   = module.lambda.get_tasks_function_name
+    create_task = module.lambda.create_task_function_name
+    migrate_db  = module.lambda.migrate_db_function_name
+  }
+}
+
+
