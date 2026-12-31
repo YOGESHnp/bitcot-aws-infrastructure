@@ -54,4 +54,9 @@ variable "db_password" {
   sensitive   = true
 }
 
+variable "alert_email" {
+  description = "Email address for CloudWatch SNS alarm notifications"
+  type        = string
+}
+
 
