@@ -93,7 +93,7 @@ import {
 module "frontend" {
   source            = "./modules/frontend"
   project_name      = var.project_name
-  ecs_origin_domain = join(".", ["ec2-13-203-229-110", "ap-south-1", "compute", "amazonaws", "com"])
+  # ecs_origin_domain = join(".", ["ec2-13-203-229-110", "ap-south-1", "compute", "amazonaws", "com"])
 }
 
 

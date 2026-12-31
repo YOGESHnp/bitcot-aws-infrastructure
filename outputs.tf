@@ -70,13 +70,16 @@ output "frontend_bucket_name" {
   value = module.frontend.frontend_bucket_name
 }
 
-output "cloudfront_distribution_id" {
-  value = module.frontend.cloudfront_distribution_id
-}
+# output "cloudfront_distribution_id" {
+#   value = module.frontend.cloudfront_distribution_id
+# }
 
-output "frontend_https_url" {
-  value = module.frontend.frontend_https_url
-}
+# output "frontend_https_url" {
+#   value = module.frontend.frontend_https_url
+# }
 
+output "frontend_website_url" {
+  value = module.frontend.frontend_website_url
+}
 
 
