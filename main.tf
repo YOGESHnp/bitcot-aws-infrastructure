@@ -80,3 +80,12 @@ module "cloudwatch" {
   alert_email               = var.alert_email
 }
 
+import {
+  to = module.cloudwatch.aws_cloudwatch_log_group.get_tasks
+  id = "/aws/lambda/bitcot-get-tasks"
+}
+
+import {
+  to = module.cloudwatch.aws_cloudwatch_log_group.create_task
+  id = "/aws/lambda/bitcot-create-task"
+}
