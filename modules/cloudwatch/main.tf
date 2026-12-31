@@ -1,3 +1,14 @@
+import {
+  to = aws_cloudwatch_log_group.get_tasks
+  id = "/aws/lambda/${var.get_tasks_function_name}"
+}
+
+import {
+  to = aws_cloudwatch_log_group.create_task
+  id = "/aws/lambda/${var.create_task_function_name}"
+}
+
+
 # SNS Topic for CloudWatch Operational Alerts
 resource "aws_sns_topic" "alerts" {
   name = "${var.project_name}-operational-alerts"
