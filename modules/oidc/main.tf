@@ -45,3 +45,26 @@ resource "aws_iam_role_policy_attachment" "github_infra_admin" {
   role       = aws_iam_role.github_infra.name
   policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
 }
+
+resource "aws_iam_role_policy" "github_app_deploy" {
+  name = "${var.project_name}-github-app-deploy"
+  role = aws_iam_role.github_app.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect = "Allow"
+      Action = [
+        "ecs:UpdateService",
+        "ecs:DescribeServices",
+        "lambda:UpdateFunctionCode",
+        "lambda:GetFunction",
+        "s3:PutObject",
+        "s3:DeleteObject",
+        "s3:ListBucket",
+        "cloudfront:CreateInvalidation"
+      ]
+      Resource = "*"
+    }]
+  })
+}
