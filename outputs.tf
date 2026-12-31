@@ -48,4 +48,22 @@ output "lambda_functions" {
   }
 }
 
+output "ecs_cluster_name" {
+  value = module.ecs.ecs_cluster_name
+}
+
+output "ecs_service_name" {
+  value = module.ecs.ecs_service_name
+}
+
+output "cloudwatch_sns_topic_arn" {
+  description = "SNS Topic ARN for CloudWatch alert notifications"
+  value       = module.cloudwatch.sns_alerts_topic_arn
+}
+
+output "cloudwatch_alarms" {
+  description = "Active CloudWatch alarms monitoring Lambda, ECS, and RDS"
+  value       = module.cloudwatch.alarm_names
+}
+
 

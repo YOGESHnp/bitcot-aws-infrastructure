@@ -54,3 +54,29 @@ module "lambda" {
   db_password        = var.db_password
 }
 
+module "ecs" {
+  source = "./modules/ecs"
+
+  project_name              = var.project_name
+  aws_region                = var.aws_region
+  vpc_id                    = module.networking.vpc_id
+  public_subnet_ids         = module.networking.public_subnet_ids
+  ecr_repository_url        = module.ecr.ecr_repository_url
+  get_tasks_function_arn    = module.lambda.get_tasks_function_arn
+  create_task_function_arn  = module.lambda.create_task_function_arn
+  get_tasks_function_name   = module.lambda.get_tasks_function_name
+  create_task_function_name = module.lambda.create_task_function_name
+}
+
+module "cloudwatch" {
+  source = "./modules/cloudwatch"
+
+  project_name              = var.project_name
+  get_tasks_function_name   = module.lambda.get_tasks_function_name
+  create_task_function_name = module.lambda.create_task_function_name
+  ecs_cluster_name          = module.ecs.ecs_cluster_name
+  ecs_service_name          = module.ecs.ecs_service_name
+  rds_instance_id           = module.rds.db_instance_id
+  alert_email               = var.alert_email
+}
+

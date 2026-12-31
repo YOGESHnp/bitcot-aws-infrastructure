@@ -12,3 +12,8 @@ output "db_name" {
   description = "Name of the initial PostgreSQL database"
   value       = aws_db_instance.postgres.db_name
 }
+
+output "db_instance_id" {
+  description = "ID of the initial PostgreSQL database"
+  value = aws_db_instance.postgres.identifier
+}
